@@ -1,0 +1,40 @@
+<template>
+    <lightning-card title="Opportunity Wizard">
+        <!-- Progress Indicator -->
+        <lightning-progress-indicator type="path" current-step={currentStep} class="slds-m-bottom_small">
+            <lightning-progress-step label="Create Opportunity" value="stage1"></lightning-progress-step>
+            <lightning-progress-step label="Add Product" value="stage2"></lightning-progress-step>
+            <lightning-progress-step label="Success" value="stageSuccess"></lightning-progress-step>
+        </lightning-progress-indicator>
+
+        <!-- Stage 1: Opportunity -->
+        <template if:true={stage1}>
+            <lightning-input label="Opportunity Name" value={oppName} onchange={handleOppNameChange}></lightning-input>
+            <lightning-input type="number" label="Amount" value={oppAmount} onchange={handleOppAmountChange}></lightning-input>
+            <lightning-input type="date" label="Close Date" value={closeDate} onchange={handleCloseDateChange}></lightning-input>
+            <lightning-combobox label="Stage" value={stageName} options={stageOptions} onchange={handleStageChange}>
+            </lightning-combobox>
+            <div class="slds-m-top_small">
+                <lightning-button label="Next" onclick={goToStage2}></lightning-button>
+            </div>
+        </template>
+
+        <!-- Stage 2: Product -->
+        <template if:true={stage2}>
+            <lightning-combobox name="product" label="Select Product" value={selectedProductId} placeholder="Select a product" options={productOptions} onchange={handleProductChange}>
+            </lightning-combobox>
+            <p if:true={unitPrice}>Unit Price: ${unitPrice}</p>
+            <lightning-input type="number" label="Quantity" value={quantity} onchange={handleQuantityChange}></lightning-input>
+            <p>Total Price: ${totalPrice}</p>
+            <div class="slds-m-top_small">
+                <lightning-button label="Previous" onclick={goToStage1} class="slds-m-right_small"></lightning-button>
+                <lightning-button variant="brand" label="Submit and Sync" onclick={createLineItem}></lightning-button>
+            </div>
+        </template>
+
+        <!-- Stage 3: Success -->
+        <template if:true={stageSuccess}>
+            <p>Opportunity and Product created successfully!</p>
+        </template>
+    </lightning-card>
+</template>
