@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AuthProvider xmlns="http://soap.sforce.com/2006/04/metadata">
+    <authorizeUrl>https://qrioustechteamllp-a-dev-ed.develop.my.salesforce.com/services/oauth2/authorize</authorizeUrl>
+    <consumerKey>3MVG9WVXk15qiz1La3RmUOS3a8cWx61MMcsIWTuAi_avzXFx5XYS8Jt_umYDkLkZgczBUnjWzKXM9yDLE4NLd</consumerKey>
+    <consumerSecret>Placeholder_Value</consumerSecret>
+    <defaultScopes>full refresh_token api</defaultScopes>
+    <friendlyName>TargetOrgAuthProvider</friendlyName>
+    <includeOrgIdInIdentifier>true</includeOrgIdInIdentifier>
+    <isPkceEnabled>true</isPkceEnabled>
+    <providerType>Salesforce</providerType>
+    <requireMfa>false</requireMfa>
+    <sendAccessTokenInHeader>false</sendAccessTokenInHeader>
+    <sendClientCredentialsInHeader>false</sendClientCredentialsInHeader>
+    <sendSecretInApis>true</sendSecretInApis>
+    <tokenUrl>https://qrioustechteamllp-a-dev-ed.develop.my.salesforce.com/services/oauth2/token</tokenUrl>
+</AuthProvider>

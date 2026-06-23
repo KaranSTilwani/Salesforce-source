@@ -1,0 +1,7 @@
+<template>
+    <h1>Parent callback component</h1>
+    <lightning-button label="Call Child Method" onclick={handleCallChild}></lightning-button>
+    <template if:true={isvisible}>
+        <c-lifehook-child-component></c-lifehook-child-component>
+    </template>
+</template>
